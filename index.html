@@ -101,39 +101,35 @@ h1, h2, h3 {
   letter-spacing: 0.005em;
 }
 p { margin: 0; }
-.wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px 64px; }
+.wrap { max-width: 1380px; margin: 0 auto; padding: 0 20px 64px; }
 
 /* header */
 header.top {
-  padding: 40px 0 24px;
+  padding: 34px 0 22px;
   border-bottom: 1px solid var(--rule);
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px 24px;
+  gap: 8px 24px;
   align-items: start;
 }
-.eyebrow {
-  font-family: var(--ui);
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+.title-lockup {
   display: flex;
-  gap: 12px;
-  align-items: baseline;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 4px;
 }
-.gk {
+.title-gr {
   font-family: var(--body);
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 20px;
-  color: var(--ink-2);
+  font-size: clamp(22px, 2.6vw, 31px);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
 }
 header.top h1 {
-  font-size: clamp(38px, 5.6vw, 64px);
-  line-height: 1.03;
-  margin-top: 8px;
+  font-size: clamp(36px, 5.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .theme {
   font-family: var(--ui);
@@ -149,9 +145,45 @@ header.top h1 {
 }
 .theme:hover { background: var(--chip); color: var(--ink); }
 
+/* two-column shell: Calliope on the left gazing right at the content */
+.shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 26px;
+  align-items: start;
+}
+aside.calliope-col {
+  position: sticky;
+  top: 22px;
+}
+.calliope-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px var(--shadow);
+}
+.calliope-pic {
+  background: #6c2d30;
+  overflow: hidden;
+}
+.calliope-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 2500;
+  object-fit: contain;
+}
+.content {
+  min-width: 0;
+}
+
 /* centerpiece two videos */
 section.featured {
-  padding-top: 28px;
+  padding-top: 0;
 }
 .vgrid-2 {
   display: grid;
@@ -258,9 +290,28 @@ section.featured {
   color: var(--ink-2);
 }
 
+.eyebrow {
+  font-family: var(--ui);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.gk {
+  font-family: var(--body);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 20px;
+  color: var(--ink-2);
+}
+
 /* sections */
 section.block {
-  padding-top: 48px;
+  padding-top: 44px;
 }
 section.block > header {
   display: grid;
@@ -454,17 +505,22 @@ footer.bottom a:hover {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 1040px) {
-  .vgrid-2 { grid-template-columns: 1fr; }
+@media (max-width: 1180px) {
+  .shell { grid-template-columns: 230px minmax(0, 1fr); gap: 22px; }
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; }
+  aside.calliope-col { position: static; max-width: 280px; margin: 0 auto; width: 100%; }
+  .vgrid-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .wrap { padding: 0 15px 44px; }
-  header.top { padding: 26px 0 18px; }
+  header.top { padding: 24px 0 16px; }
   .pgrid, .hgrid { grid-template-columns: 1fr; gap: 18px; }
   .video-bar { padding: 11px 14px; }
   .vdesc { padding: 13px 15px 15px; }
-  section.block { padding-top: 36px; }
+  section.block { padding-top: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -476,14 +532,23 @@ footer.bottom a:hover {
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <div class="eyebrow"><span class="gk">Καλλιόπεια</span></div>
-      <h1>Kalliopeia</h1>
+    <div class="title-lockup">
+      <div class="title-gr" lang="grc">ΚΑΛΛΙΟΠΕΙΑ</div>
+      <h1>KALLIOPEIA</h1>
     </div>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
   </header>
 
-  <main>
+  <div class="shell">
+    <aside class="calliope-col" aria-label="Statue of Calliope">
+      <div class="calliope-card">
+        <div class="calliope-pic">
+          <img src="img/calliope.jpg" alt="Calliope, Museo Pio-Clementino, Vatican" width="700" height="1250" loading="eager" decoding="async">
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
     <section class="featured" id="featured">
       <div class="vgrid-2">
         <article class="vcard">
@@ -811,9 +876,10 @@ footer.bottom a:hover {
       </div>
     </section>
   </main>
+  </div>
 
   <footer class="bottom">
-    <span>Iosif Lazaridis</span>
+    <span>Iosif Lazaridis · Calliope, Museo Pio-Clementino: <a href="https://commons.wikimedia.org/wiki/File:Calliope_Pio-Clementino_Inv312.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain)</span>
     <div class="flinks">
       <a href="https://www.youtube.com/@AthenaAtrytone" target="_blank" rel="noopener">YouTube</a>
       <a href="https://github.com/iosiflazaridis" target="_blank" rel="noopener">GitHub</a>
