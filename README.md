@@ -6,6 +6,7 @@
 
 - [Homeric Hymn 28 to Athena | Ancient Greek Music (Taras, c. 365 BC)](https://youtu.be/EjbuetnVEAk)
 - [Euripides' Bacchae (Spring 405BC at the Theater of Dionysus)](https://youtu.be/4H7JlmEYl2c)
+- [Sappho's Hymn to Aphrodite](https://youtu.be/GhrXJ-j24xM)
 
 ## Playlists
 
