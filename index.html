@@ -131,9 +131,20 @@ header.top h1 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.back-home,
 .theme {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--ui);
   font-size: 13px;
+  line-height: 1.2;
   letter-spacing: 0.06em;
   color: var(--ink-2);
   background: transparent;
@@ -142,7 +153,9 @@ header.top h1 {
   padding: 6px 13px;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
 }
+.back-home:hover,
 .theme:hover { background: var(--chip); color: var(--ink); }
 
 /* two-column shell: Calliope on the left gazing right at the content */
@@ -536,7 +549,10 @@ footer.bottom a:hover {
       <div class="title-gr" lang="grc">ΚΑΛΛΙΟΠΕΙΑ</div>
       <h1>KALLIOPEIA</h1>
     </div>
-    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <div class="top-actions">
+      <a class="back-home" href="https://iosiflazaridis.github.io/mnemosyne/">← Mnemosyne</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
   </header>
 
   <div class="shell">
@@ -881,6 +897,7 @@ footer.bottom a:hover {
   <footer class="bottom">
     <span>Iosif Lazaridis · Calliope, Museo Pio-Clementino: <a href="https://commons.wikimedia.org/wiki/File:Calliope_Pio-Clementino_Inv312.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain)</span>
     <div class="flinks">
+      <a href="https://iosiflazaridis.github.io/mnemosyne/">Mnemosyne</a>
       <a href="https://www.youtube.com/@AthenaAtrytone" target="_blank" rel="noopener">YouTube</a>
       <a href="https://github.com/iosiflazaridis" target="_blank" rel="noopener">GitHub</a>
     </div>
