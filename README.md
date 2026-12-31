@@ -19,6 +19,7 @@
 - [Homeric Hymns sung in ancient Greek](https://www.youtube.com/playlist?list=PLfamsrIPQ-Mg)
 - [The Dionysiaca of Nonnos of Panopolis sung in ancient Greek](https://www.youtube.com/playlist?list=PLTE5b7RnBH3g)
 - [Attic theater sung in ancient Greek](https://www.youtube.com/playlist?list=PLQu_xlnjfMbA)
+- [Callimachus](https://www.youtube.com/playlist?list=PLYAHK7UbhY7Y)
 - [ΕΝΟΠΛΟΣ ΝΟΥΣ (Mind in Arms)](https://www.youtube.com/playlist?list=PLbfClgUtPgQc)
 
 ## Homer
